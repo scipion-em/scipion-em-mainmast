@@ -38,10 +38,123 @@ from phenix import Plugin as Phenix
 
 
 class ProtMainMastSegmentMap(EMProtocol):
-    """Protcol to perform the segmentation of maps into different regions by using
-    mainmast software.
-    For more information, follow the next link:
-    http://kiharalab.org/mainmast_seg/index.html"""
+    #URL Not found
+    """
+    Segments a three-dimensional density map into multiple structural regions
+    using the MainMast framework. The protocol identifies distinct areas within
+    a density volume based on symmetry information and density thresholds,
+    enabling the separation of complex structures into biologically meaningful
+    components for further interpretation and analysis. More info:
+    http://kiharalab.org/mainmast_seg/index.html
+
+    AI Generated:
+
+    Segment Map (ProtMainMastSegmentMap) - User Manual
+        Overview
+
+        The Segment Map protocol divides a three-dimensional density map into
+        distinct regions that can be analyzed independently. Its primary goal
+        is to identify coherent structural components within a density volume,
+        helping researchers interpret complex assemblies, isolate subunits, and
+        simplify downstream modeling and structural analysis tasks.
+
+        In cryo-EM and structural biology workflows, segmentation is often a
+        critical intermediate step between map reconstruction and atomic model
+        building. Large macromolecular assemblies frequently contain multiple
+        domains, chains, or subcomplexes that are easier to study when treated
+        as separate regions. By partitioning the density map into meaningful
+        segments, the protocol facilitates focused analysis and interpretation.
+
+        Inputs and General Workflow
+
+        The protocol requires a density map together with information about its
+        symmetry and an appropriate density threshold. The symmetry describes
+        the expected organization of the biological assembly and helps guide
+        the identification of repeating structural regions. The threshold
+        defines which density values are considered significant and therefore
+        included in the segmentation process.
+
+        A successful segmentation generally depends on the quality of the input
+        map. Well-resolved maps with clearly defined density boundaries tend to
+        produce more reliable and biologically interpretable regions. Maps with
+        excessive noise or poorly defined structural features may require
+        careful threshold adjustment before meaningful segmentation can be
+        achieved.
+
+        Role of Symmetry Information
+
+        Symmetry information is particularly important when working with
+        oligomeric complexes, viral capsids, or assemblies containing repeated
+        structural motifs. By incorporating the expected symmetry of the map,
+        the protocol can better distinguish biologically relevant regions and
+        avoid inconsistent segmentation across equivalent structural units.
+
+        The chosen symmetry should accurately reflect the underlying biological
+        assembly. Incorrect symmetry assignments may lead to fragmented,
+        merged, or otherwise misleading segmentation results.
+
+        Density Threshold Selection
+
+        The density threshold determines which portions of the map contribute
+        to the segmentation. Lower thresholds include more density and may
+        capture weak structural features, but they can also introduce noise and
+        unwanted connections between regions. Higher thresholds emphasize the
+        strongest features of the map but may exclude flexible or poorly
+        resolved components.
+
+        In practice, users often evaluate several threshold values before
+        selecting the one that best reflects the biological organization of
+        the structure. The optimal threshold typically balances completeness
+        and specificity.
+
+        Segmentation Results
+
+        The protocol identifies multiple regions within the density map and
+        produces outputs representing these segmented components. Each region
+        corresponds to a portion of the original density that can be inspected,
+        visualized, or processed independently.
+
+        Depending on the selected workflow, the segmented regions may remain as
+        separate entities or be combined into a single identifier mask. The
+        combined representation is particularly useful when visualizing the
+        overall partitioning of the map while preserving the distinction
+        between individual regions.
+
+        Outputs and Their Interpretation
+
+        Separate region outputs are useful when individual domains, subunits,
+        or structural features need to be analyzed independently. Researchers
+        can use these regions for focused refinement, targeted model building,
+        structural comparison, or biological annotation.
+
+        The identifier mask representation provides a compact overview of the
+        segmentation result. Each segmented area is represented as a distinct
+        labeled region within a single volume, making it easier to visualize
+        the complete organization of the structure and assess relationships
+        between neighboring components.
+
+        Practical Recommendations
+
+        For most biological applications, it is advisable to begin with a
+        threshold close to the value used during map visualization and then
+        adjust it according to the quality and continuity of the resulting
+        regions. Visual inspection of the segmentation outcome remains an
+        important part of validating biological relevance.
+
+        Accurate symmetry assignment is equally important. When the biological
+        symmetry of the assembly is known, providing the correct symmetry
+        generally improves the consistency and interpretability of the
+        segmented regions.
+
+        Final Perspective
+
+        Map segmentation is a powerful tool for transforming complex density
+        maps into manageable structural components. By separating a map into
+        biologically meaningful regions, researchers can better understand the
+        organization of macromolecular assemblies, facilitate model building,
+        and perform focused structural analyses that would be difficult using
+        the complete density volume alone.
+    """
     _label = 'segment map'
 
     # -------------------------- DEFINE param functions ----------------------
